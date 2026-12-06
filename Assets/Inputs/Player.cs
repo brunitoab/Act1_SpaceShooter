@@ -5,6 +5,8 @@ using UnityEditor.ShaderApiReflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using TMPro;
+
 
 public class Player : MonoBehaviour
 {
@@ -27,7 +29,8 @@ public class Player : MonoBehaviour
     [SerializeField] SpriteRenderer dañado;
 
     [SerializeField] float sumarPuntos =0;
-
+    [SerializeField] TextMeshProUGUI textoVidas;
+    [SerializeField] TextMeshProUGUI textoPuntos;
 
 
 
@@ -90,6 +93,7 @@ public class Player : MonoBehaviour
         {
             if (puedoRecibirDaño == true)
                 vidas--;
+                ActualizarTextos();
             if (vidas <= 0)
             {
                 Destroy(gameObject);
@@ -120,6 +124,7 @@ IEnumerator Invulnerabilidad()
 public void Puntaje(int cantidad)
 {
     sumarPuntos += cantidad;
+    ActualizarTextos();
 }
 
 
@@ -136,7 +141,15 @@ IEnumerator PuntosPorTiempo()
 //METODO DESDE EL START PARA SUMAR Y QUE CUANDO TERMINE NO SUME MÁS.
 void Start()
 {
-       StartCoroutine(PuntosPorTiempo()); 
+    StartCoroutine(PuntosPorTiempo());
+    ActualizarTextos();
 }
+
+void ActualizarTextos()
+{
+    textoVidas.text = "Vidas: " + vidas;
+    textoPuntos.text = "Puntos: " + sumarPuntos;
+}
+
 
 }

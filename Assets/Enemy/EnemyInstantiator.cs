@@ -27,7 +27,7 @@ public class EnemyInstantiator : MonoBehaviour
                 
                 Instantiate(enemyPrefab,posicion,Quaternion.identity);
 
-                yield return new WaitForSeconds(3F);
+                yield return new WaitForSeconds(0.5F);
             }
         }
     }
