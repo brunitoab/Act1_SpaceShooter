@@ -1,4 +1,6 @@
+using System;
 using Unity.Mathematics;
+using UnityEditor.ShaderApiReflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +14,15 @@ public class Player : MonoBehaviour
     [Header("Shot")]
     [SerializeField] GameObject shotprefab;
     [SerializeField] Transform shotPosition;
+
+    [SerializeField] float limiteInferior;
+    [SerializeField] float limiteSuperior;
+    [SerializeField] float limiteIzquierdo;
+    [SerializeField] float limiteDerecho;
+
+    [SerializeField] int vidas = 3;
+
+
 
     Vector2 rawmovement;
 
@@ -52,12 +63,29 @@ public class Player : MonoBehaviour
         {
             mustShot =false;
             Instantiate(shotprefab, shotPosition.position, Quaternion.identity);
-        } 
+        }
+
+        Vector3 dondeEstoy = transform.position;                               
+        dondeEstoy.x = Mathf.Clamp(dondeEstoy.x, limiteIzquierdo, limiteDerecho);        
+        dondeEstoy.y = Mathf.Clamp(dondeEstoy.y, limiteInferior, limiteSuperior);        
+        transform.position = dondeEstoy;                            
     }
 
     void OnMove(InputAction.CallbackContext ctx)
     {
         rawmovement = ctx.ReadValue<Vector2>();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            vidas--;
+            if (vidas <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

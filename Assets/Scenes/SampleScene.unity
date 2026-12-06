@@ -485,6 +485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1867558262}
   - component: {fileID: 1867558261}
+  - component: {fileID: 1867558263}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -509,6 +510,11 @@ MonoBehaviour:
   bomb: {fileID: 8686120575719127416, guid: 2142e9ce2a8f34fb49f94216424e9199, type: 3}
   shotprefab: {fileID: 6697643596598646815, guid: 5266c1ae5473842c7ae765d12430ada9, type: 3}
   shotPosition: {fileID: 4732299682295901649}
+  limiteInferior: -4.5
+  limiteSuperior: 4.5
+  limiteIzquierdo: -10
+  limiteDerecho: 10
+  vidas: 3
 --- !u!4 &1867558262
 Transform:
   m_ObjectHideFlags: 0
@@ -526,6 +532,42 @@ Transform:
   - {fileID: 4732299682295901649}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &1867558263
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867558260}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.6387522
 --- !u!1 &1876342350
 GameObject:
   m_ObjectHideFlags: 0
