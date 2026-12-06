@@ -1,8 +1,10 @@
 using System;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEditor.ShaderApiReflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -19,8 +21,13 @@ public class Player : MonoBehaviour
     [SerializeField] float limiteSuperior;
     [SerializeField] float limiteIzquierdo;
     [SerializeField] float limiteDerecho;
-
     [SerializeField] int vidas = 3;
+
+    [SerializeField]bool puedoRecibirDaño =true;
+    [SerializeField] SpriteRenderer dañado;
+
+    [SerializeField] float sumarPuntos =0;
+
 
 
 
@@ -76,22 +83,60 @@ public class Player : MonoBehaviour
         rawmovement = ctx.ReadValue<Vector2>();
     }
 
+//FUNCION DE DAÑO
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy"))
         {
-            vidas--;
+            if (puedoRecibirDaño == true)
+                vidas--;
             if (vidas <= 0)
             {
                 Destroy(gameObject);
             }
+            StartCoroutine(Invulnerabilidad());
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+//CORRUTINA PARA QUE PARPADEE EL ENEMIGO
+IEnumerator Invulnerabilidad()
+{
+    puedoRecibirDaño = false;
+
+    for (int i = 0; i < 10; i++)
     {
-    
+        dañado.enabled = false;
+        yield return new WaitForSeconds(0.1f);
+        dañado.enabled = true;
+        yield return new WaitForSeconds(0.1f);
     }
+
+    puedoRecibirDaño = true;
+}
+
+//METODO PUBLICO PARA PUNTOS
+
+public void Puntaje(int cantidad)
+{
+    sumarPuntos += cantidad;
+}
+
+
+//METODO PARA SUMAR 10 PUNTOS POR SEGUNDO REUTILIZO PUNTAJE
+IEnumerator PuntosPorTiempo()
+{
+    while (true)
+    {
+        yield return new WaitForSeconds(1F);
+        Puntaje(10);
+    }
+}
+
+//METODO DESDE EL START PARA SUMAR Y QUE CUANDO TERMINE NO SUME MÁS.
+void Start()
+{
+       StartCoroutine(PuntosPorTiempo()); 
+}
 
 }
