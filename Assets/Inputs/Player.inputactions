@@ -176,6 +176,46 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Reiniciar",
+            "id": "35a6861f-70c0-49a2-8f32-d567b1bce783",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "ce40f7c6-37a4-4398-a1f5-864aa6e8c398",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "e10573e5-1c03-42d6-9751-3fd1424b7fc2",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9ea5f8fe-3987-4887-8fe8-ef627a109098",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

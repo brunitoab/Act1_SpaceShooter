@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 
 public class Player : MonoBehaviour
@@ -14,6 +15,7 @@ public class Player : MonoBehaviour
     [SerializeField] InputActionReference move;
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
+    [SerializeField] InputActionReference reiniciar;
 
     [Header("Shot")]
     [SerializeField] GameObject shotprefab;
@@ -32,6 +34,9 @@ public class Player : MonoBehaviour
     [SerializeField] TextMeshProUGUI textoVidas;
     [SerializeField] TextMeshProUGUI textoPuntos;
 
+    [SerializeField] GameObject cartelGameOver;
+    [SerializeField] bool finDelJuego = false;
+
 
 
     Vector2 rawmovement;
@@ -44,10 +49,12 @@ public class Player : MonoBehaviour
         move.action.Enable();
         shot.action.Enable();
         bomb.action.Enable();
+        reiniciar.action.Enable();
         shot.action.started += OnShot;
         move.action.started += OnMove;
         move.action.performed += OnMove;
         move.action.canceled += OnMove;
+        
     }
 
     void OnDisable()
@@ -55,6 +62,7 @@ public class Player : MonoBehaviour
         move.action.Disable();
         shot.action.Disable();
         bomb.action.Disable();
+        reiniciar.action.Disable();
         shot.action.started -= OnShot;
         move.action.started -= OnMove;
         move.action.performed -= OnMove;
@@ -69,8 +77,8 @@ public class Player : MonoBehaviour
     void Update()
     {
         transform.position += (Vector3)rawmovement * 10f * Time.deltaTime;
-          if (mustShot)
-        {
+    if (mustShot && !finDelJuego)        
+    {
             mustShot =false;
             Instantiate(shotprefab, shotPosition.position, Quaternion.identity);
         }
@@ -78,7 +86,15 @@ public class Player : MonoBehaviour
         Vector3 dondeEstoy = transform.position;                               
         dondeEstoy.x = Mathf.Clamp(dondeEstoy.x, limiteIzquierdo, limiteDerecho);        
         dondeEstoy.y = Mathf.Clamp(dondeEstoy.y, limiteInferior, limiteSuperior);        
-        transform.position = dondeEstoy;                            
+        transform.position = dondeEstoy;
+
+        if (finDelJuego && reiniciar.action.WasPressedThisFrame())
+        {
+            Time.timeScale = 1;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            
+        }
+
     }
 
     void OnMove(InputAction.CallbackContext ctx)
@@ -96,7 +112,9 @@ public class Player : MonoBehaviour
                 ActualizarTextos();
             if (vidas <= 0)
             {
-                Destroy(gameObject);
+                finDelJuego = true;
+                Time.timeScale=0;
+                cartelGameOver.SetActive(true);
             }
             StartCoroutine(Invulnerabilidad());
         }
@@ -143,6 +161,10 @@ void Start()
 {
     StartCoroutine(PuntosPorTiempo());
     ActualizarTextos();
+    move.action.Enable();
+    shot.action.Enable();
+    bomb.action.Enable();
+    reiniciar.action.Enable();
 }
 
 void ActualizarTextos()
