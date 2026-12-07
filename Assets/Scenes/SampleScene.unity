@@ -757,7 +757,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Movimiento: WASD/LEFT STICK
+  m_text: 'Movimiento: W A S D
 
     Disparo: CLIC/ESPACIO'
   m_isRightToLeft: 0
