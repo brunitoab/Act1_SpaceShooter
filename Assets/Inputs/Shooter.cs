@@ -1,0 +1,81 @@
+using System.IO;
+using Unity.VisualScripting;
+using UnityEngine;
+using System;
+using Unity.Mathematics;
+using System.Collections;
+
+
+public class Shooter : MonoBehaviour
+{
+    [SerializeField] float speed = 0.2f;
+    Player player;
+    [SerializeField] float limiteIzquierdo;
+    [SerializeField] float limiteDerecho;
+    [SerializeField] float direccion = 1;
+    //Acá quiere 1 decir que va a la izquierda y cuando vale -1 a la derecha.
+    [SerializeField] GameObject enemyshot;
+
+    void Start()
+    {
+        player = FindAnyObjectByType<Player>();     
+        StartCoroutine(DisparoEnemigo());
+    }
+
+    void Update()
+    {
+        
+        transform.position -= Vector3.right * speed * Time.deltaTime*direccion;
+      
+        Vector3 dondeEstoy = transform.position;      
+        if (dondeEstoy.x <= limiteIzquierdo)
+        {
+            transform.position -= Vector3.left * speed * Time.deltaTime;
+            direccion = -1;
+        }
+        else if (dondeEstoy.x >= limiteDerecho )
+        {
+            transform.position -= Vector3.right * speed * Time.deltaTime;
+            direccion = 1;
+        }
+        
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (player != null)
+        {
+        player.Puntaje(100);
+        }
+        
+        if (other.CompareTag("Shot"))
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+            if (player != null)
+                {
+                    player.Puntaje(100);
+                }
+        }
+        if (other.CompareTag("Player"))
+        {
+        Destroy(gameObject);
+        }
+ }
+
+    IEnumerator DisparoEnemigo()
+        {   
+            while(true)
+            {
+                Vector3 dondeEstoy = transform.position;      
+                
+                Instantiate(enemyshot,dondeEstoy,Quaternion.identity);
+
+                yield return new WaitForSeconds(2F);
+            }
+        }
+
+    
+}
+
+

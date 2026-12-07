@@ -105,11 +105,30 @@ public class Player : MonoBehaviour
 //FUNCION DE DAÑO
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") )
         {
             if (puedoRecibirDaño == true)
+            {
+                StartCoroutine(Invulnerabilidad());
                 vidas--;
                 ActualizarTextos();
+             }
+            if (vidas <= 0)
+            {
+                finDelJuego = true;
+                Time.timeScale=0;
+                cartelGameOver.SetActive(true);
+            }
+        }
+        if (other.CompareTag("EnemyShot"))
+        {
+            if (puedoRecibirDaño == true)
+            {
+                vidas--;
+                ActualizarTextos();
+                Destroy(other.gameObject);
+                StartCoroutine(Invulnerabilidad());
+             }
             if (vidas <= 0)
             {
                 finDelJuego = true;

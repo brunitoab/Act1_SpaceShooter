@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9edd1d73b1c445bcb0f26b6f92055a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  speed: 5
+  speed: 2
   lifetime: 15
 --- !u!50 &63442340590629271
 Rigidbody2D:

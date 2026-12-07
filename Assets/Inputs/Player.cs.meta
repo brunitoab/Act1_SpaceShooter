@@ -1,2 +1,21 @@
 fileFormatVersion: 2
 guid: ddded0b75e87c4d45b13cdd94ec9810e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - move: {instanceID: 0}
+  - shot: {instanceID: 0}
+  - bomb: {instanceID: 0}
+  - reiniciar: {instanceID: 0}
+  - shotprefab: {instanceID: 0}
+  - shotPosition: {instanceID: 0}
+  - "da\xF1ado": {instanceID: 0}
+  - textoVidas: {instanceID: 0}
+  - textoPuntos: {instanceID: 0}
+  - cartelGameOver: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
