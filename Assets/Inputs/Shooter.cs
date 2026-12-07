@@ -12,6 +12,8 @@ public class Shooter : MonoBehaviour
     Player player;
     [SerializeField] float limiteIzquierdo;
     [SerializeField] float limiteDerecho;
+    [SerializeField] float limiteInferior = 4;
+
     [SerializeField] float direccion = 1;
     //Acá quiere 1 decir que va a la izquierda y cuando vale -1 a la derecha.
     [SerializeField] GameObject enemyshot;
@@ -20,14 +22,21 @@ public class Shooter : MonoBehaviour
     {
         player = FindAnyObjectByType<Player>();     
         StartCoroutine(DisparoEnemigo());
+        direccion =1;
+       
     }
 
     void Update()
     {
         
         transform.position -= Vector3.right * speed * Time.deltaTime*direccion;
-      
-        Vector3 dondeEstoy = transform.position;      
+
+        
+        Vector3 dondeEstoy = transform.position;
+        if (dondeEstoy.y >= limiteInferior)
+        {
+            transform.position -= Vector3.up * speed * Time.deltaTime;
+        }      
         if (dondeEstoy.x <= limiteIzquierdo)
         {
             transform.position -= Vector3.left * speed * Time.deltaTime;

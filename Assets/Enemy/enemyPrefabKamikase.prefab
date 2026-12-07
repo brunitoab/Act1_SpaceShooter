@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 63442340590629271}
   - component: {fileID: 6520352164459953265}
   - component: {fileID: -3477335052291703122}
+  - component: {fileID: -2778115515042270075}
   m_Layer: 0
   m_Name: enemyPrefabKamikase
   m_TagString: Enemy
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.4322, y: 3.83521, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8646965459525499904}
@@ -96,8 +97,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1}
+  m_Offset: {x: -0.0040063066, y: 0.0029526553}
+  m_Size: {x: 0.6060517, y: 0.6060518}
   m_Direction: 0
 --- !u!212 &-3477335052291703122
 SpriteRenderer:
@@ -159,6 +160,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &-2778115515042270075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3127700992163330913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 702616825ff0f4ee3ac4f26277778777, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Kamikase
+  speed: 10
+  lifetime: 3
+  direccion: {x: 0, y: 0, z: 0}
 --- !u!1 &5106188140080316746
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,7 +202,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3732208320810673574}
@@ -240,7 +256,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8197993880346436284, guid: 7e043e5188ce543568e1a411c1fa19f2, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -248,6 +264,6 @@ SpriteRenderer:
   m_Size: {x: 0.91, y: 0.74}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
