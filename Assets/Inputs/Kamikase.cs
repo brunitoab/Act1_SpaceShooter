@@ -6,6 +6,9 @@ public class Kamikase : MonoBehaviour
     [SerializeField] float speed = 30f;
     [SerializeField] float lifetime = 3f;
     [SerializeField] Vector3 direccion;
+    [SerializeField] AudioClip sonidoExplosion;
+    [SerializeField] GameObject particulas;
+
     Player player;
 
     void Start()
@@ -29,6 +32,8 @@ public class Kamikase : MonoBehaviour
         {
         Destroy(other.gameObject);
         Destroy(gameObject);
+        AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+        Instantiate(particulas, transform.position, Quaternion.identity);
         if (player != null)
         {
         player.Puntaje(100);
@@ -36,6 +41,8 @@ public class Kamikase : MonoBehaviour
         }
         if (other.CompareTag("Player"))
         {
+        AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+        Instantiate(particulas, transform.position, Quaternion.identity);
         Destroy(gameObject);
         }
         

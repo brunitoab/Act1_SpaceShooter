@@ -118,6 +118,8 @@ MonoBehaviour:
   limiteInferior: 4.5
   direccion: 0
   enemyshot: {fileID: 6697643596598646815, guid: f95098260fd6445e399aed41ace69907, type: 3}
+  sonidoExplosion: {fileID: 8300000, guid: 38ced53ab8a3e457fa39bbb9896be46e, type: 3}
+  particulas: {fileID: 6758853901896873629, guid: dc82a15ae665248b0bc3d42683c8e6dd, type: 3}
 --- !u!212 &-3553817214945402165
 SpriteRenderer:
   serializedVersion: 3

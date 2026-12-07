@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -5,8 +6,11 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] float speed = 0.2f;
     [SerializeField] float lifetime = 10f;
+    [SerializeField] GameObject particulas;
     Player player;
     Shot shot;
+
+    [SerializeField] AudioClip sonidoExplosion;
 
     void Start()
     {
@@ -28,6 +32,8 @@ public class Enemy : MonoBehaviour
         {
         Destroy(other.gameObject);
         Destroy(gameObject);
+        AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+        Instantiate(particulas, transform.position, Quaternion.identity);
         if (player != null)
         {
         player.Puntaje(100);
@@ -35,12 +41,9 @@ public class Enemy : MonoBehaviour
         }
         if (other.CompareTag("Player"))
         {
+        AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+        Instantiate(particulas, transform.position, Quaternion.identity);
         Destroy(gameObject);
-        if (player != null)
-        {
-        player.Puntaje(100);
-        }
-        }
-        
+        }    
     }
 }

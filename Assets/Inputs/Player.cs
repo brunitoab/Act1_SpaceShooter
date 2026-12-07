@@ -37,6 +37,13 @@ public class Player : MonoBehaviour
     [SerializeField] GameObject cartelGameOver;
     [SerializeField] bool finDelJuego = false;
 
+    [SerializeField] AudioSource fuenteDisparo;
+    [SerializeField] AudioClip sonidoDisparo;
+
+    [SerializeField] AudioClip sonidoExplosion;
+    [SerializeField] AudioClip sonidoMuerte;
+
+    [SerializeField] GameObject particulas;
 
 
     Vector2 rawmovement;
@@ -77,17 +84,17 @@ public class Player : MonoBehaviour
     void Update()
     {
         transform.position += (Vector3)rawmovement * 10f * Time.deltaTime;
-    if (mustShot && !finDelJuego)        
-    {
+        if (mustShot && !finDelJuego)        
+        {
             mustShot =false;
             Instantiate(shotprefab, shotPosition.position, Quaternion.identity);
+            fuenteDisparo.PlayOneShot(sonidoDisparo);
         }
-
         Vector3 dondeEstoy = transform.position;                               
         dondeEstoy.x = Mathf.Clamp(dondeEstoy.x, limiteIzquierdo, limiteDerecho);        
         dondeEstoy.y = Mathf.Clamp(dondeEstoy.y, limiteInferior, limiteSuperior);        
         transform.position = dondeEstoy;
-
+    
         if (finDelJuego && reiniciar.action.WasPressedThisFrame())
         {
             Time.timeScale = 1;
@@ -127,10 +134,14 @@ public class Player : MonoBehaviour
                 vidas--;
                 ActualizarTextos();
                 Destroy(other.gameObject);
+                AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+                Instantiate(particulas, transform.position, Quaternion.identity);
                 StartCoroutine(Invulnerabilidad());
              }
             if (vidas <= 0)
             {
+                AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);                
+                Instantiate(particulas, transform.position, Quaternion.identity);
                 finDelJuego = true;
                 Time.timeScale=0;
                 cartelGameOver.SetActive(true);

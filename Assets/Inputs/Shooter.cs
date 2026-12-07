@@ -17,6 +17,8 @@ public class Shooter : MonoBehaviour
     [SerializeField] float direccion = 1;
     //Acá quiere 1 decir que va a la izquierda y cuando vale -1 a la derecha.
     [SerializeField] GameObject enemyshot;
+    [SerializeField] AudioClip sonidoExplosion;
+    [SerializeField] GameObject particulas;
 
     void Start()
     {
@@ -61,6 +63,8 @@ public class Shooter : MonoBehaviour
         {
             Destroy(other.gameObject);
             Destroy(gameObject);
+            AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+            Instantiate(particulas, transform.position, Quaternion.identity);
             if (player != null)
                 {
                     player.Puntaje(100);
@@ -68,6 +72,8 @@ public class Shooter : MonoBehaviour
         }
         if (other.CompareTag("Player"))
         {
+        AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
+        Instantiate(particulas, transform.position, Quaternion.identity);
         Destroy(gameObject);
         }
  }

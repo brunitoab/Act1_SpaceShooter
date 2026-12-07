@@ -49,6 +49,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 2
   lifetime: 15
+  particulas: {fileID: 6758853901896873629, guid: dc82a15ae665248b0bc3d42683c8e6dd, type: 3}
+  sonidoExplosion: {fileID: 8300000, guid: 38ced53ab8a3e457fa39bbb9896be46e, type: 3}
 --- !u!50 &63442340590629271
 Rigidbody2D:
   serializedVersion: 5
