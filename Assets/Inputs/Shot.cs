@@ -12,6 +12,7 @@ public class Shot : MonoBehaviour
 
     void Update()
     {
+        //shot del player que va para arriba
         transform.position += Vector3.up * speed * Time.deltaTime;
     }
 }

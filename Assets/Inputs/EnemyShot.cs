@@ -7,11 +7,13 @@ public class EnemyShot : MonoBehaviour
 
     void Start()
     {
+        //despues de un tiempo explotar
         Destroy(gameObject, lifetime);
     }
 
     void Update()
     {
+        //la bala que cae
         transform.position += Vector3.down * speed * Time.deltaTime;
     }
 }

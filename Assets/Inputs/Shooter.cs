@@ -1,8 +1,4 @@
-using System.IO;
-using Unity.VisualScripting;
 using UnityEngine;
-using System;
-using Unity.Mathematics;
 using System.Collections;
 
 
@@ -20,20 +16,21 @@ public class Shooter : MonoBehaviour
     [SerializeField] AudioClip sonidoExplosion;
     [SerializeField] GameObject particulas;
 
+
+    //FUNCION DE APENAS CARGA EL SHOOTER, BUSCA AL PLAYER Y ARRANCA A DISPARAR, CON SU DIRECCION PARA LA IZQUIERDA
     void Start()
     {
         player = FindAnyObjectByType<Player>();     
         StartCoroutine(DisparoEnemigo());
         direccion =1;
-       
     }
 
     void Update()
     {
-        
+        //ACA HAGO QUE SE MUEVA PARA UNA DIRECCIÓN
         transform.position -= Vector3.right * speed * Time.deltaTime*direccion;
 
-        
+        //ACA HAGO QUE CUANDO LLEGA A LOS LIMITES REBOTE, Y CUANDO LLEGA A UNA CIERTA ALTURA EN Y PARA QUE NO QUEDE AFUERA DE CAMARA LO FRENO
         Vector3 dondeEstoy = transform.position;
         if (dondeEstoy.y >= limiteInferior)
         {
@@ -52,6 +49,7 @@ public class Shooter : MonoBehaviour
         
     }
 
+    //METODO QUE HACE LOS GOLPES CON LAS BALAS O LOS CHOQUES CON EL PLAYER, CON EL AUDIO Y LAS PARTICULAS
     void OnTriggerEnter2D(Collider2D other)
     {
         if (player != null)
@@ -78,6 +76,7 @@ public class Shooter : MonoBehaviour
         }
  }
 
+    //Enumerador que le da un "delay" al disparo de los enemigos.
     IEnumerator DisparoEnemigo()
         {   
             while(true)

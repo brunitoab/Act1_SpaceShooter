@@ -1,7 +1,3 @@
-using System;
-using Unity.Mathematics;
-using Unity.VisualScripting;
-using UnityEditor.ShaderApiReflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -21,22 +17,27 @@ public class Player : MonoBehaviour
     [SerializeField] GameObject shotprefab;
     [SerializeField] Transform shotPosition;
 
+    [Header("Limites del personaje")]
     [SerializeField] float limiteInferior;
     [SerializeField] float limiteSuperior;
     [SerializeField] float limiteIzquierdo;
     [SerializeField] float limiteDerecho;
     [SerializeField] int vidas = 3;
 
+    [Header("Invulnerabilidad del player")]
     [SerializeField]bool puedoRecibirDaño =true;
     [SerializeField] SpriteRenderer dañado;
 
+    [Header("Puntaje")]
     [SerializeField] float sumarPuntos =0;
     [SerializeField] TextMeshProUGUI textoVidas;
     [SerializeField] TextMeshProUGUI textoPuntos;
 
+    [Header("GameOver")]
     [SerializeField] GameObject cartelGameOver;
     [SerializeField] bool finDelJuego = false;
 
+    [Header("Sonidos y explosiones")]
     [SerializeField] AudioSource fuenteDisparo;
     [SerializeField] AudioClip sonidoDisparo;
 
@@ -83,6 +84,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        //metodo que actualiza todo el tiempo, lo uso para moverme, el clamp es para que frene en los limites
         transform.position += (Vector3)rawmovement * 10f * Time.deltaTime;
         if (mustShot && !finDelJuego)        
         {
@@ -94,7 +96,8 @@ public class Player : MonoBehaviour
         dondeEstoy.x = Mathf.Clamp(dondeEstoy.x, limiteIzquierdo, limiteDerecho);        
         dondeEstoy.y = Mathf.Clamp(dondeEstoy.y, limiteInferior, limiteSuperior);        
         transform.position = dondeEstoy;
-    
+
+        //metodo de fin de juego, que con R recarga la escena
         if (finDelJuego && reiniciar.action.WasPressedThisFrame())
         {
             Time.timeScale = 1;
@@ -151,7 +154,7 @@ public class Player : MonoBehaviour
     }
 
 
-//CORRUTINA PARA QUE PARPADEE EL ENEMIGO
+//CORRUTINA PARA QUE PARPADEE EL PLAYER
 IEnumerator Invulnerabilidad()
 {
     puedoRecibirDaño = false;
@@ -197,6 +200,7 @@ void Start()
     reiniciar.action.Enable();
 }
 
+//METODO DE ACTUALIZACION DE TEXTOS
 void ActualizarTextos()
 {
     textoVidas.text = "Vidas: " + vidas;

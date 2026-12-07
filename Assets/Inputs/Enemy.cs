@@ -1,7 +1,5 @@
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
-
+//enemigo comun
 public class Enemy : MonoBehaviour
 {
     [SerializeField] float speed = 0.2f;
@@ -14,6 +12,7 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
+        //para que no sean infinitos se destruyen en un tiempo
         Destroy(gameObject, lifetime);
         player = FindAnyObjectByType<Player>();     
         shot =FindAnyObjectByType<Shot>();
@@ -27,7 +26,7 @@ public class Enemy : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         
-        
+        //aca esta igual que en los otros el codigo que reproduce audios, particulas y suma puntaje
         if (other.CompareTag("Shot"))
         {
         Destroy(other.gameObject);
