@@ -28,14 +28,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3127700992163330913}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.019, y: 4.443, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalRotation: {x: -0, y: -0, z: -0.9999963, w: 0.002734177}
+  m_LocalPosition: {x: 1.013, y: 4.9, z: 0}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8646965459525499904}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -179.687}
 --- !u!50 &63442340590629271
 Rigidbody2D:
   serializedVersion: 5
@@ -97,8 +97,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00235492, y: 0.04675287}
-  m_Size: {x: 0.3174482, y: 0.33983982}
+  m_Offset: {x: -0.00235492, y: -0.020795228}
+  m_Size: {x: 0.31745133, y: 0.35005102}
   m_Direction: 0
 --- !u!114 &-6340914137311486805
 MonoBehaviour:
@@ -169,7 +169,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 014acb9aad08b41c3897ba96eba4a93e, type: 2}
+  m_Sprite: {fileID: 209101071609244617, guid: 0dfa0a6facc2a4f38a0a5dff9c776e7a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

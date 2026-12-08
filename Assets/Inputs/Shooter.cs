@@ -85,7 +85,7 @@ public class Shooter : MonoBehaviour
                 
                 Instantiate(enemyshot,dondeEstoy,Quaternion.identity);
 
-                yield return new WaitForSeconds(2F);
+                yield return new WaitForSeconds(1.5F);
             }
         }
 
