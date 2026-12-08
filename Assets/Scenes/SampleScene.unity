@@ -935,7 +935,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1348505614
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1804,7 +1804,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 720433052024744772, guid: f2042e56038d6426f870bfc3811cfff9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

@@ -30,7 +30,7 @@ public class Player : MonoBehaviour
     [SerializeField] SpriteRenderer dañado;
 
     [Header("Puntaje")]
-    [SerializeField] float sumarPuntos =0;
+    [SerializeField] int sumarPuntos =0;
     [SerializeField] TextMeshProUGUI textoVidas;
     [SerializeField] TextMeshProUGUI textoPuntos;
 
@@ -73,7 +73,7 @@ public class Player : MonoBehaviour
         shot.action.Disable();
         bomb.action.Disable();
         reiniciar.action.Disable();
-        menuPrincipal.action.Enable();
+        menuPrincipal.action.Disable();
         shot.action.started -= OnShot;
         move.action.started -= OnMove;
         move.action.performed -= OnMove;
@@ -137,6 +137,13 @@ public class Player : MonoBehaviour
                 finDelJuego = true;
                 Time.timeScale=0;
                 cartelGameOver.SetActive(true);
+                //metodo de record de puntos para mostrar en el menu.
+                int record = PlayerPrefs.GetInt("Record", 0);
+                if (sumarPuntos > record )
+                {
+                PlayerPrefs.SetInt("Record", sumarPuntos);
+                PlayerPrefs.Save();
+                }
             }
         }
         if (other.CompareTag("EnemyShot"))
@@ -157,8 +164,14 @@ public class Player : MonoBehaviour
                 finDelJuego = true;
                 Time.timeScale=0;
                 cartelGameOver.SetActive(true);
+                //metodo donde calculo el record y lo guardo.
+                int record = PlayerPrefs.GetInt("Record", 0);
+                if (sumarPuntos > record )
+                {
+                PlayerPrefs.SetInt("Record", sumarPuntos);
+                PlayerPrefs.Save();
+                }
             }
-            StartCoroutine(Invulnerabilidad());
         }
     }
 

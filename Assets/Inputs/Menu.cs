@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class Menu : MonoBehaviour
 {
     [SerializeField] GameObject botonSalir;
+    [SerializeField] TextMeshProUGUI recordTxt;
 
     //Metodo del botón salir
     public void Salir()
@@ -19,6 +21,8 @@ public class Menu : MonoBehaviour
 
     void Start()
     {
+        int record = PlayerPrefs.GetInt("Record", 0);
+        recordTxt.text = "Record: " + record;
         if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
             botonSalir.SetActive(false);
