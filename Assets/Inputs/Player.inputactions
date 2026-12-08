@@ -216,6 +216,35 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "menuPrincipal",
+            "id": "6d7bc171-d047-4bf3-b1db-0b42a2ed9c6b",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "7553a537-a004-4ca8-a67c-efd3bb8ff1e7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "58a1c855-25a1-4201-99ff-56c1f5009e4d",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

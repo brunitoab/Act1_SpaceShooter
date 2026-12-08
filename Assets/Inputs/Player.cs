@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
     [SerializeField] InputActionReference reiniciar;
+    [SerializeField] InputActionReference menuPrincipal;
 
     [Header("Shot")]
     [SerializeField] GameObject shotprefab;
@@ -62,6 +63,7 @@ public class Player : MonoBehaviour
         move.action.started += OnMove;
         move.action.performed += OnMove;
         move.action.canceled += OnMove;
+        menuPrincipal.action.Enable();
         
     }
 
@@ -71,6 +73,7 @@ public class Player : MonoBehaviour
         shot.action.Disable();
         bomb.action.Disable();
         reiniciar.action.Disable();
+        menuPrincipal.action.Enable();
         shot.action.started -= OnShot;
         move.action.started -= OnMove;
         move.action.performed -= OnMove;
@@ -102,6 +105,12 @@ public class Player : MonoBehaviour
         {
             Time.timeScale = 1;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            
+        }
+         if (finDelJuego && menuPrincipal.action.WasPressedThisFrame())
+        {
+            Time.timeScale = 1;
+            SceneManager.LoadScene("MenuScene");
             
         }
 
