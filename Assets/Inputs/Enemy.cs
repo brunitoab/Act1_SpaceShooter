@@ -6,7 +6,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] float lifetime = 10f;
     [SerializeField] GameObject particulas;
     Player player;
-    Shot shot;
 
     [SerializeField] AudioClip sonidoExplosion;
 
@@ -15,7 +14,6 @@ public class Enemy : MonoBehaviour
         //para que no sean infinitos se destruyen en un tiempo
         Destroy(gameObject, lifetime);
         player = FindAnyObjectByType<Player>();     
-        shot =FindAnyObjectByType<Shot>();
     }
 
     void Update()

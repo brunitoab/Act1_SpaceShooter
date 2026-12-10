@@ -63,10 +63,6 @@ public class Shooter : MonoBehaviour
             Destroy(gameObject);
             AudioSource.PlayClipAtPoint(sonidoExplosion,transform.position, 1.5F);
             Instantiate(particulas, transform.position, Quaternion.identity);
-            if (player != null)
-                {
-                    player.Puntaje(100);
-                }
         }
         if (other.CompareTag("Player"))
         {

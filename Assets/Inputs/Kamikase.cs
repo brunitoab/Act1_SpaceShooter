@@ -28,8 +28,7 @@ public class Kamikase : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         
-        //igual que los otros, comparo con tags si es una bala, si es o no un player, para sumar puntaje. En este si te choca no suma, no como en los otros.
-        //esa es una decisión de diseño.
+        //igual que los otros, comparo con tags si es una bala, si es o no un player, para sumar puntaje.
         if (other.CompareTag("Shot"))
         {
         Destroy(other.gameObject);
